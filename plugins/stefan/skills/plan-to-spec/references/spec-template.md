@@ -82,6 +82,7 @@ Eigenständig: enthält **nur**, was für diese Aufgabe nötig ist, und genug, u
 - Anforderungen: **REQ-xx** <Volltext> …
 - Datenmodell/Schnittstellen: <nur betroffene Ausschnitte>
 - Entscheidungen: <nur relevante Builder-Entscheidungen>
+- Querschnitt: <Testregeln aus Spec-Abschnitt 8 (Testdaten, Aufräumen); Texte und Aufzählungen aus anderen Abschnitten, die diese Aufgabe ausgibt>
 - UI (nur UI-Aufgaben): <Ansicht, Stil, Komponenten aus Spec-Abschnitt 6>; Design: <Canvas-URL>, Artboard `project/<name>.dc.html`
 
 ## Dateien

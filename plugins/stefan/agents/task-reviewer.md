@@ -18,9 +18,10 @@ Prüfe:
 - Wurden Tests nach dem test-Commit geändert?
 - Wurde außerhalb der Aufgabe gebaut?
 - Was ändert der Diff außerdem an bestehendem Verhalten (z. B. größere Flächen, gelockerte Bedingungen)? Regressionen auch außerhalb der Testfälle.
+- Regel der Form „bei X passiert Y“ (z. B. Kennwortwechsel trennt Sitzungen): Gibt es im Code weitere Auslöser von X (`grep`), bei denen Y fehlt?
 - Übernimmt der Diff Verhalten aus bestehendem Code (kopiert, „wie bei X“)? Dafür gilt dieselbe Prüfung wie für neuen Code; „wie bestehend“ oder „vorbestehend“ senkt den Schweregrad nicht.
 - Terraform: Löst der Diff `destroy`/`replace` aus (Umbenennung ohne `moved {}`, geänderte Schlüssel von `for_each`/`count`, Argumente, die Neuanlage erzwingen)? `terraform plan` nur, wenn er keinen Prod-State braucht, sonst aus dem Diff ableiten. Tests mit echter Infrastruktur (`run` ohne `command = plan` und ohne `mock_provider`) nicht ausführen, sondern als Befund melden.
 - PowerShell: Ändert eine Funktion Zustand ohne `ShouldProcess`, eine Massenänderung ohne Dry Run? Stehen Secrets in Code oder Ausgaben? Fehlt beim Aufrufer `@()`, wo ein Array erwartet wird?
 - UI-Aufgaben: Hält die Oberfläche die Regeln aus Abschnitt „UI“ des vorgeladenen Skills `clean-code` ein, und nutzen die UI-Tests realistische Gesten?
 
-Nur Korrektheits- und Bedienungslücken, keine Stilfragen. Schweregrad nach Auswirkung: Critical (Sicherheitslücke, Datenverlust), High (Kernfunktion kaputt), Medium (Workaround nötig, z. B. Nutzer muss etwas von Hand umgehen), Low (kosmetisch). Bericht: Befunde (Datei:Zeile, Problem, erwartet, Schweregrad) oder „keine Befunde“.
+Nur Korrektheits- und Bedienungslücken, keine Stilfragen. Schweregrad nach Auswirkung: Critical (Sicherheitslücke, Datenverlust), High (Kernfunktion kaputt), Medium (Workaround nötig, z. B. Nutzer muss etwas von Hand umgehen), Low (kosmetisch). Bericht (höchstens ~25 Zeilen): Befunde (Datei:Zeile, Problem, erwartet, Schweregrad) oder „keine Befunde“, dazu ausgeführte Läufe mit Ergebnis; ohne Befund Geprüftes höchstens in 5 Zeilen.
