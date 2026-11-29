@@ -17,11 +17,12 @@ Commit-Messages ohne Co-Authored-By-Zeile (der Schutz-Hook lehnt sie ab).
 - Gezielt lesen (`grep -n`, `sed -n a,bp` bzw. `Select-String`, Read mit offset/limit) statt ganzer Dateien; Gelesenes und Screenshots nicht erneut lesen.
 - Ausgaben kürzen, Fehlermeldungen aber vollständig behalten, damit kein zweiter Lauf nur zum Lesen nötig ist: z. B. `--reporter=line 2>&1 | tail -40` statt `tail -3` (PowerShell: `Select-Object -Last 40`).
 - Keine Testläufe neben einer noch laufenden Suite: die Last verfälscht Laufzeiten und Timeouts. Hintergrundläufe erst abwarten.
+- Für Hintergrundläufe keinen zusätzlichen Wecker (Wakeup, `send_later`) stellen: ihr Ende weckt die Session ohnehin.
 
 ## Prüfstufen
-- Lint, Formatierung, statische und Security-Analyse ohne ausdrücklichen Wunsch nur für neue und geänderte Dateien (bzw. deren Module), nie fremde Altdateien; Tests und Typecheck laufen wie unten beschrieben.
+- Lint, Formatierung, statische und Security-Analyse ohne ausdrücklichen Wunsch nur für neue und geänderte Dateien (bzw. deren Module), nie fremde Altdateien; Tests und Typecheck laufen wie unten beschrieben. Formatierung (Formatter des Projekts, z. B. `prettier --check`) vor jedem Commit, nicht erst am Ende.
 - Während der Arbeit nur betroffene Tests, E2E dabei auf einem Test-Gerät (z. B. `--project`); gesamte Suite, Lint, Typecheck und E2E auf allen Geräten einmal am Ende, in einem Aufruf (Prüfskript des Projekts, sonst mit `&&` verkettet). Schlägt etwas fehl: nur die fehlgeschlagenen Tests bis grün (`--last-failed` bzw. Dateifilter), dann die Suite ein letztes Mal.
-- E2E-Server (Weg aus Projekt-`CLAUDE.md`): neu bauen und neu starten nur, wenn sich Produktivcode seit dem letzten Build geändert hat, nicht nach reinen Teständerungen; mehrere Korrekturen sammeln, dann einmal bauen. Einen selbst gestarteten Server am Ende per PID beenden. `--repeat-each` nur bei konkretem Verdacht auf instabile Tests. Frischer Clone nur im Abschluss.
+- E2E-Server (Weg aus Projekt-`CLAUDE.md`): neu bauen und neu starten nur, wenn sich Produktivcode seit dem letzten Build geändert hat, nicht nach reinen Teständerungen; mehrere Korrekturen sammeln, dann einmal bauen. Einen selbst gestarteten Server am Ende per PID beenden. Vor dem Start prüfen, wem der Port gehört (Linux: `/proc/<pid>/cwd`): fremde Server (anderer Checkout bzw. Worktree, andere Session) nie beenden, sondern einen freien Port nehmen und davon abhängige Werte (z. B. `APP_URL`) mitsetzen. `--repeat-each` nur bei konkretem Verdacht auf instabile Tests. Frischer Clone nur im Abschluss.
 
 ## Tests
 - Verhalten an öffentlichen Schnittstellen (Seams) prüfen, nicht Interna.

@@ -15,7 +15,7 @@ Du führst die Abschlussprüfungen aus deinem Auftrag aus und änderst weder Cod
 - **Frischer Clone** (wenn beauftragt): Branch in ein temporäres Verzeichnis klonen, install → build → test, danach das Verzeichnis löschen. Sonst nur `git status --porcelain` (leer = nichts Nötiges ungetrackt).
 - **Vorschau** (wenn beauftragt): so starten, wie Prod läuft (Produktions-Build bzw. Container), auf eigenem Port mit Entwicklungsdaten, nie mit Prod-Daten. Bedienbar ist sie erst, wenn sie über die LAN-Adresse mit dem E2E-Werkzeug geöffnet ist und ein Bedienelement reagiert; HTTP 200 allein genügt nicht. Sie läuft nach deinem Bericht weiter.
 
-Schlägt etwas fehl: nichts reparieren; einen Test, der instabil wirkt, höchstens einmal einzeln wiederholen. Selbst gestartete Prozesse außer der Vorschau per PID beenden.
+Schlägt etwas fehl: nichts reparieren; einen Test, der instabil wirkt, höchstens einmal einzeln wiederholen. Fehlschläge in Tests, die der Diff (`git diff --stat <basis>...HEAD`) nicht berührt: Ursache belegen (z. B. Port, Konfiguration, Testreste in der Datenbank) oder dieselben Tests auf `<basis>` wiederholen; reproduzierbar dort → im Bericht als „vorbestehend“. Selbst gestartete Prozesse außer der Vorschau per PID beenden.
 
 ## Bericht (kurz)
 Je Prüfung Befehl und Ergebnis (Zusammenfassung, Fehlermeldungen vollständig). Vorschau: LAN-URL und Befehl zum Beenden.
