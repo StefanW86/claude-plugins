@@ -4,6 +4,8 @@ diese In Progress ist und bearbeitbare Aufgaben oder der Abschluss offen sind. B
 NNNN-<slug>: letzter Pfadteil ist <slug> oder beginnt mit NNNN- (feat/0003-x, feature/x, bug/0003-y).
 blocked heißt: wartet auf den Nutzer, ebenso alles, was davon abhängt. Der Hinweis kommt als
 additionalContext: Claude arbeitet weiter, ohne dass die Oberfläche einen Hook-Fehler meldet.
+Nur Specs, deren tasks.json im Transkript dieser Session vorkommt: sonst arbeitet eine andere Session
+daran, und diese steht nur zufällig auf deren Branch (z. B. im Haupt-Checkout nach dem eigenen Worktree).
 Läuft ein Subagent im Hintergrund, kein Hinweis: Sein Ende weckt die Session ohnehin.
 Arbeitet Claude schon wegen dieses Hooks weiter (stop_hook_active) und hat sich seit dem letzten Hinweis nichts
 getan (Aufgabenliste, Commit, Arbeitsbaum), darf es stoppen: Schutz vor Endlosschleifen.
@@ -39,6 +41,18 @@ def specs_on_branch(cwd):
         if paths:
             return root, paths
     return None, []
+
+
+def touched(data, path):
+    """Kommt die tasks.json im Transkript vor? Ohne lesbares Transkript im Zweifel ja."""
+    transcript = data.get("transcript_path")
+    if not isinstance(transcript, str):
+        return True
+    try:
+        with open(transcript, encoding="utf-8", errors="replace") as f:
+            return os.path.basename(path) in f.read()
+    except OSError:
+        return True
 
 
 def problem(root, path):
@@ -108,7 +122,7 @@ def main():
     if isinstance(background, list) and any(isinstance(t, dict) and t.get("type") == "subagent" for t in background):
         return 0
     root, paths = specs_on_branch(data.get("cwd") or os.getcwd())
-    for path in paths:
+    for path in filter(lambda p: touched(data, p), paths):
         msg = problem(root, path)
         if msg:
             if not stalled(data, root, path):
