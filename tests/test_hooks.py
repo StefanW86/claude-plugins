@@ -530,10 +530,16 @@ class OpenTasksTest(unittest.TestCase):
         with open(os.path.join(self.repo, f"docs/specs/{nnnn}-x.tasks.json"), "w") as f:
             json.dump(data, f)
 
-    def stop(self, cwd=None, background_tasks=(), active=False):
-        """Hinweis an Claude (= weiterarbeiten) oder None (= darf stoppen)."""
-        r = run_script(OPEN_TASKS, {"hook_event_name": "Stop", "session_id": "s1", "stop_hook_active": active,
-                                    "cwd": cwd or self.repo, "background_tasks": list(background_tasks)}, self.env)
+    def stop(self, cwd=None, background_tasks=(), active=False, transcript="Read docs/specs/0003-x.tasks.json"):
+        """Hinweis an Claude (= weiterarbeiten) oder None (= darf stoppen). transcript: Inhalt des
+        Session-Transkripts, None = ohne transcript_path."""
+        data = {"hook_event_name": "Stop", "session_id": "s1", "stop_hook_active": active,
+                "cwd": cwd or self.repo, "background_tasks": list(background_tasks)}
+        if transcript is not None:
+            data["transcript_path"] = os.path.join(self.base, "transcript.jsonl")
+            with open(data["transcript_path"], "w") as f:
+                f.write(json.dumps({"message": transcript}) + "\n")
+        r = run_script(OPEN_TASKS, data, self.env)
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"] if r.stdout.strip() else None
 
@@ -605,6 +611,12 @@ class OpenTasksTest(unittest.TestCase):
             self.assertIn("T01", self.stop(), branch)
         git(self.repo, "switch", "-q", "-c", "feature/x-y")
         self.assertIsNone(self.stop())
+
+    def test_spec_not_touched_in_session_allows_stop(self):
+        """Eine andere Session arbeitet an der Spec; diese hat nur zufällig deren Branch als cwd."""
+        self.write_spec([("T01", "done", [])], closing="todo")
+        self.assertIsNone(self.stop(transcript="Arbeit an etwas anderem, Branch feat/0003-x"))
+        self.assertIn("Abschluss", self.stop(transcript=None))
 
     def test_project_dir_wins_over_cwd(self):
         self.write_spec([("T01", "todo", [])], closing="todo")
