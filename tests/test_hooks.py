@@ -329,6 +329,7 @@ class TerraformGuardTest(unittest.TestCase):
         self.with_terraform()
         self.write("infra/main.tf", UNFORMATTED)
         self.assertEqual(self.bash("git add -A && git commit -m x", cwd=self.infra), "deny")
+        git(self.infra, "add", "-A")  # der Hook prüft nur, was im Commit landet
         self.assertEqual(self.bash("git commit -m x", cwd=os.path.join(self.infra, "infra")), "deny")
 
     @needs_terraform
