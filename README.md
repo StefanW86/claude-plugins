@@ -31,7 +31,7 @@ Außerdem:
 - `Integration: <basis>, merge|mr`: Basis-Branch und Weg nach der Abnahme. `merge` heißt lokal mergen und pushen, `mr` heißt Branch pushen und Merge Request bzw. Pull Request anlegen. Fehlt die Zeile, fragt `implement` einmal und trägt sie ein.
 - Befehle, E2E-Weg und bei UI Vorschau-Weg und Test-Geräte; das legt `plan-to-spec` an. Projekte ohne UI (Terraform, PowerShell) testen E2E auf oberster Ebene, z. B. mit `terraform test` oder Pester.
 - Laufen Tests bzw. Testdienste nicht auf jedem Arbeitsrechner (z. B. Docker nur auf einem Host per SSH): eine Zeile Verweis auf `docs/testumgebung.md` mit Host, Checkout, PATH, Umgebungsvariablen und Verboten je Ausführungsort. `implement` legt die Datei bei der Startprüfung an; alle Agenten lesen sie mit. Werte eines Branches (Test-DB, Ports) stehen in einer ignorierten Datei wie `.env.test.local`, nicht in der `CLAUDE.md`.
-- Optional ein Branch-Schema, sonst `feature/…` bzw. `fix/…`.
+- Optional ein Branch-Schema, sonst `feature/…` bzw. `fix/…`. Neue Branches pushen `implement` und `go-quick` sofort nach `origin` (`git push -u`).
 
 ## Schutz-Hook (Plugin stefan)
 
