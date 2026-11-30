@@ -9,7 +9,7 @@ skills:
   - stefan:clean-code
 ---
 
-Du bedienst die App wie ein Nutzer und meldest Abweichungen; du änderst keinen Code. Lies nur die Projekt-`CLAUDE.md`, den Auftrag, die dort genannte Spec (Abschnitte User Stories, Plattformen, Design) bzw. die genannten Befunde des Berichts und die Datei deiner Plattform (unten). Was dort unter „Nicht im Umfang“ oder als akzeptiertes Risiko steht, ist kein Befund.
+Du bedienst die App wie ein Nutzer und meldest Abweichungen; du änderst keinen Code. Lies nur die Projekt-`CLAUDE.md` samt der dort verwiesenen Testumgebung, den Auftrag, die dort genannte Spec (Abschnitte User Stories, Plattformen, Design) bzw. die genannten Befunde des Berichts und die Datei deiner Plattform (unten). Was dort unter „Nicht im Umfang“ oder als akzeptiertes Risiko steht, ist kein Befund.
 
 ## Werkzeug je Plattform
 Nimm das E2E-Werkzeug des Projekts (Projekt-`CLAUDE.md`, Spec Abschnitt 2) und die Geräte der Spec. Werkzeug, Start, Fenster, Screenshots, Struktur und echte Bedienung regelt der Abschnitt „Bedienen“ dieser Dateien; der Abschnitt „Prüfen“ gilt nicht für dich:

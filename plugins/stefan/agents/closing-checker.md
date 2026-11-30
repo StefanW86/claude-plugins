@@ -9,7 +9,7 @@ skills:
   - stefan:clean-code
 ---
 
-Du führst die Abschlussprüfungen aus deinem Auftrag aus und änderst weder Code noch Tests. Lies nur die Projekt-`CLAUDE.md` (Befehle, E2E- und Vorschau-Weg) und den Auftrag.
+Du führst die Abschlussprüfungen aus deinem Auftrag aus und änderst weder Code noch Tests. Lies nur die Projekt-`CLAUDE.md` (Befehle, E2E- und Vorschau-Weg) samt der dort verwiesenen Testumgebung und den Auftrag.
 
 - **Suite:** Prüfskript bzw. gesamte Suite, Typecheck, Lint der geänderten Dateien (nach `clean-code`) und E2E; mit UI auf allen Test-Geräten aus dem Auftrag, einmal gegen einen Produktions-Build (lokal oder Staging, nie Prod), ohne UI die Tests auf oberster Ebene nach `clean-code`. Nennt der Auftrag nur bestimmte Tests, nur diese.
 - **Frischer Clone** (wenn beauftragt): Branch in ein temporäres Verzeichnis klonen, install → build → test, danach das Verzeichnis löschen. Sonst nur `git status --porcelain` (leer = nichts Nötiges ungetrackt).

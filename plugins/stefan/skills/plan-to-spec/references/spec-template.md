@@ -54,7 +54,7 @@
 
 ## 8. Tests
 **Seams:** <öffentliche Schnittstellen, an denen getestet wird – möglichst hoch, möglichst wenige>.
-Ebenen: Unit <…> · Integration <…> · E2E <mit UI: gegen lokale Instanz auf allen Test-Geräten; ohne UI: Test auf oberster Ebene, z. B. `terraform test`, Pester>. Testdaten: <Isolation>.
+Ebenen: Unit <…> · Integration <…> · E2E <mit UI: gegen lokale Instanz auf allen Test-Geräten; ohne UI: Test auf oberster Ebene, z. B. `terraform test`, Pester>. Testdaten: <Isolation je Test bzw. Gerät; Test-DB je Branch per Umgebungsvariable>.
 
 ## 9. Aufgaben
 <klein: Aufgaben im Format der Aufgabendatei (unten), ohne „Kontext“.>
