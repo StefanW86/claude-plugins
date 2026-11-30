@@ -47,7 +47,7 @@ Priorität, streng nach diesen Kriterien:
 Ein unbestätigter Befund (Timing, nur im Testbrowser gesehen) bekommt höchstens High und den Vermerk „unbestätigt“. WCAG-Verstöße nur mit Messwert melden, nie nach Augenmaß. Höchstens 15 Befunde; fasse Gleichartiges zusammen.
 
 ## 4. Bericht
-Schreibe den Bericht nach `docs/ux-review/<YYYY-MM-DD>-<ablauf>.md` und lege die zitierten Screenshots daneben in `docs/ux-review/<YYYY-MM-DD>-<ablauf>/`. Nichts committen. Gib den Bericht vollständig im Chat aus. Er enthält:
+Schreibe den Bericht nach `docs/ux-review/<YYYY-MM-DD>-<ablauf>.md` und lege die zitierten Screenshots daneben in `docs/ux-review/<YYYY-MM-DD>-<ablauf>/`. Nichts committen; Screenshots, die der Bericht nicht zitiert, löschen. Gib den Bericht vollständig im Chat aus. Er enthält:
 1. **Aufgaben, Kontext, Geräte bzw. Fenster und Skalierung:** je eine Zeile, dazu geänderte Testdaten.
 2. **Erlebter Ablauf:** nummerierte Schritte, je Schritt „erwartet → passiert“.
 3. **Befunde** als Tabelle, sortiert nach Priorität (Critical zuerst) und fortlaufend nummeriert; die Nummern ändern sich nie:
