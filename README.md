@@ -13,7 +13,7 @@ Ab Version 2.0.0 von `stefan` liegen Prod-Schutz und `deploy-neue-app` in `stefa
 
 `/stefan:go` führt durch alle Phasen und setzt nach Unterbrechungen an der richtigen Stelle fort:
 
-1. **Plan** – `grill-with-docs`: Interview mit einer Frage pro Runde, Ergebnis `docs/plans/NNNN-<slug>.md`.
+1. **Plan** – `grill-with-docs`: Interview mit einer Frage pro Runde, Ergebnis `docs/plans/NNNN-<slug>.md`; NNNN ist über alle Worktrees und Branches eindeutig (`scripts/next-number.py`).
 2. **Design** (nur bei neuer UI) – `ui-design`: Mockup im Design-Canvas des Projekts.
 3. **Spec** – `plan-to-spec`: Anforderungen, Aufgaben mit Testfällen, Größe klein oder groß, Ergebnis in `docs/specs/`.
 4. **Umsetzung** – `implement`: TDD je Aufgabe, im Modus groß mit Subagenten (`task-implementer`, `task-reviewer`). Abschluss mit Diät (`simplify`), Code- und Security-Review, `ui-walker` (bei UI), `closing-checker`, Bericht und Integration.
