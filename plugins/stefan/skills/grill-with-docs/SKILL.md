@@ -24,7 +24,7 @@ Always settle these, even if the user does not raise them: **project type** (app
 When the frontier is empty, summarize the decisions and ask for confirmation. Only after confirmation write the plan and give its path; implementation is not part of this skill. Suggest the next step: `stefan:ui-design` if the plan needs new UI, otherwise `stefan:plan-to-spec`.
 
 ## The plan
-- Path: `docs/plans/NNNN-<slug>.md`, NNNN = output of `sh "${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" next-number.py`, run right before writing (highest number in `docs/plans/` and `docs/specs/` + 1 across all worktrees and local and remote branches, so unmerged branches keep theirs; if it fails, check those sources by hand); the slug names the decision. Create it only when writing. Revisiting an existing plan → update it and say what changed. No repo → ask where.
+- Path: `docs/plans/NNNN-<slug>.md`, NNNN = output of `sh "${CLAUDE_PLUGIN_ROOT}/scripts/run.sh" next-number.py`, run right before writing (highest number in `docs/plans/` and `docs/specs/` + 1 across all worktrees and local and remote branches after fetching `origin`, so unmerged branches keep theirs; if it fails, check those sources by hand); the slug names the decision. Create it only when writing. Revisiting an existing plan → update it and say what changed. No repo → ask where.
 - Written in the session's language for a builder who must not need to ask back. Record decisions as the user made them; for overrides, note their reason.
 - Structure (drop empty sections, never the mandatory ones):
 

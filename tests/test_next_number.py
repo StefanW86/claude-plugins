@@ -66,6 +66,20 @@ class NextNumberTest(unittest.TestCase):
         git(self.repo, "branch", "-q", "-D", "tmp")
         self.assertEqual(self.next_number(), "0008")
 
+    def test_holt_vorher_origin(self):
+        self.commit("docs/plans/0001-a.md")
+        origin = os.path.join(self.base, "origin.git")
+        git(self.base, "clone", "-q", "--bare", self.repo, origin)
+        git(self.repo, "remote", "add", "origin", origin)
+        other = os.path.join(self.base, "other")  # zweiter Rechner
+        git(self.base, "clone", "-q", origin, other)
+        git(other, "switch", "-q", "-c", "feature/0002-b")
+        touch(other, "docs/plans/0002-b.md")
+        git(other, "add", "-A")
+        git(other, "commit", "-q", "-m", "plan")
+        git(other, "push", "-q", "-u", "origin", "feature/0002-b")
+        self.assertEqual(self.next_number(), "0003")
+
     def test_uncommitteter_plan_in_anderem_worktree(self):
         self.commit("docs/plans/0001-a.md")
         wt = os.path.join(self.base, "App-wt")
