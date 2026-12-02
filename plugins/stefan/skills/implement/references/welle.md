@@ -1,0 +1,13 @@
+# Welle (parallel, nur Modus groß)
+Du entscheidest selbst, ob mehrere bereite Aufgaben (Abhängigkeiten `done`) gleichzeitig laufen. Parallel nur, wenn **alle** Punkte zutreffen, sonst nacheinander; im Zweifel nacheinander:
+- 2–3 bereite Aufgaben, je groß genug, dass sich das Einrichten eines Worktrees lohnt (nicht nur Text, Konfiguration oder wenige Zeilen).
+- Ihre Abschnitte `## Dateien` (nur diese per `grep -A` lesen, nicht die ganze Aufgabendatei) überschneiden sich nicht, und keine ändert gemeinsamen Code im Sinne von `clean-code` (Prüfstufen: Layout, Navigation, geteilte Komponenten, Test-Helfer, Konfiguration, Migrationen) oder Abhängigkeiten bzw. Lockfile. Mehrere rein hinzufügende Migrationen nur, wenn das Werkzeug keine fortlaufende Kette bildet (z. B. Prisma-Ordner mit Zeitstempel sind unkritisch, ein gemeinsames Schema-File nicht).
+- Die Testumgebung ist je Worktree isolierbar (Test-DB, Ports und Compose-Projektname aus Umgebungsvariablen, Start Schritt 2). E2E auf allen Geräten läuft nach `clean-code` unter der Sperre nacheinander: Besteht die Prüfung der Aufgaben überwiegend aus E2E, bringt die Welle wenig → nacheinander.
+
+Entscheidung mit Grund in einer Zeile im Chat nennen. Ablauf einer Welle:
+1. Je Aufgabe vom aktuellen `HEAD` einen Worktree neben dem Projekt: `git worktree add -b <branch>-<Txx> ../<projekt>-<NNNN>-<Txx> HEAD`, eingerichtet wie in Start Schritt 2 (Abhängigkeiten, `.env*`, Codegen, eigene Test-DB, eigene Ports in `.env.test.local`, Smoke-Test). Nicht pushen.
+2. Alle Implementer **in einer Antwort** starten (laufen gleichzeitig), Auftrag wie Modus groß Schritt 1, aber mit Worktree-Verzeichnis und Aufgaben-Branch. Modus groß Schritte 2–4 je Aufgabe im jeweiligen Worktree (`git -C <worktree>`); Reviewer ebenso gesammelt in einer Antwort, Auftrag zusätzlich mit Verzeichnis. Fixes laufen im Worktree der Aufgabe.
+3. Fertig geprüfte Aufgaben nacheinander in den Branch mergen: im Projektverzeichnis `git merge --no-ff <branch>-<Txx>`; Konflikt → Implementer mit `Modus: Merge` (Auftrag: Aufgaben-Branch statt `origin/<basis>`). Nach der letzten Aufgabe der Welle führt diese Session ausnahmsweise Unit- und Integrationssuite, Lint und Typecheck einmal selbst aus; rot → wie Befund ab Medium.
+4. Aufräumen: Server und Prozesse beenden, die aus dem Worktree laufen (per PID, `/proc/<pid>/cwd`), dann `git worktree remove`, Aufgaben-Branch `git branch -d`, Test-DB und Compose-Projekte des Worktrees löschen. Dann `tasks.json` (Modus groß Schritt 5), als `commit` den Merge-Commit.
+
+Scheitert eine Aufgabe der Welle (`blocked`), die anderen trotzdem mergen; ihr Worktree bleibt bis zur Klärung, Grund und Pfad in `notes`.

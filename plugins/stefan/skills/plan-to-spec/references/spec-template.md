@@ -31,6 +31,7 @@
 | Lint / Typecheck | `<…>` / `<…>` |
 | Build | `<…>` |
 | E2E | `<…>` |
+| E2E-DB zurücksetzen / Branch-Umgebung abräumen (Server, Container, Test-DBs) | `<…>` / `<…>` |
 | Prüfen: Lint, Typecheck, Unit, E2E in einem Aufruf, nur Fehler und Zusammenfassung | `<…>` |
 
 ## 3. Datenmodell

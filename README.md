@@ -16,7 +16,7 @@ Ab Version 2.0.0 von `stefan` liegen Prod-Schutz und `deploy-neue-app` in `stefa
 1. **Plan** – `grill-with-docs`: Interview mit einer Frage pro Runde, Ergebnis `docs/plans/NNNN-<slug>.md`; NNNN ist über alle Worktrees und Branches eindeutig (`scripts/next-number.py`).
 2. **Design** (nur bei neuer UI) – `ui-design`: Mockup im Design-Canvas des Projekts.
 3. **Spec** – `plan-to-spec`: Anforderungen, Aufgaben mit Testfällen, Größe klein oder groß, Ergebnis in `docs/specs/`.
-4. **Umsetzung** – `implement`: TDD je Aufgabe, im Modus groß mit Subagenten (`task-implementer`, `task-reviewer`). Abschluss mit Diät (`simplify`), Code- und Security-Review, `ui-walker` (bei UI), `closing-checker`, Bericht und Integration.
+4. **Umsetzung** – `implement`: TDD je Aufgabe, im Modus groß mit Subagenten (`task-implementer`, `task-reviewer`); unabhängige Aufgaben setzt der Orchestrator nach eigener Abwägung parallel in eigenen Worktrees um (Welle). Abschluss mit Diät (`simplify`), Code- und Security-Review, `ui-walker` (bei UI), `closing-checker`, Bericht und Integration.
 
 Außerdem:
 - `/stefan:go-quick`: kurz klären, dann direkt umsetzen nach `clean-code`, ohne TDD.
@@ -29,8 +29,8 @@ Außerdem:
 ### Angaben in der Projekt-CLAUDE.md
 
 - `Integration: <basis>, merge|mr`: Basis-Branch und Weg nach der Abnahme. `merge` heißt lokal mergen und pushen, `mr` heißt Branch pushen und Merge Request bzw. Pull Request anlegen. Fehlt die Zeile, fragt `implement` einmal und trägt sie ein.
-- Befehle, E2E-Weg und bei UI Vorschau-Weg und Test-Geräte; das legt `plan-to-spec` an. Projekte ohne UI (Terraform, PowerShell) testen E2E auf oberster Ebene, z. B. mit `terraform test` oder Pester.
-- Laufen Tests bzw. Testdienste nicht auf jedem Arbeitsrechner (z. B. Docker nur auf einem Host per SSH): eine Zeile Verweis auf `docs/testumgebung.md` mit Host, Checkout, PATH, Umgebungsvariablen und Verboten je Ausführungsort. `implement` legt die Datei bei der Startprüfung an; alle Agenten lesen sie mit. Werte eines Branches (Test-DB, Ports) stehen in einer ignorierten Datei wie `.env.test.local`, nicht in der `CLAUDE.md`.
+- Befehle, E2E-Weg und bei UI Vorschau-Weg und Test-Geräte; das legt `plan-to-spec` an. Den E2E-Server startet und beendet das Test-Werkzeug (Playwright `webServer`) bzw. ein Projektskript, kein Agent von Hand; volle E2E-Läufe laufen rechnerweit nacheinander (`flock`). Projekte ohne UI (Terraform, PowerShell) testen E2E auf oberster Ebene, z. B. mit `terraform test` oder Pester.
+- Laufen Tests bzw. Testdienste nicht auf jedem Arbeitsrechner (z. B. Docker nur auf einem Host per SSH): eine Zeile Verweis auf `docs/testumgebung.md` mit Host, Checkout, PATH, Umgebungsvariablen und Verboten je Ausführungsort. `implement` legt die Datei bei der Startprüfung an; alle Agenten lesen sie mit. Dort steht auch der Abschnitt „Bekannte Fehlschläge“ (rote Tests auf dem Basis-Branch), damit nicht jede Session sie neu untersucht. Werte eines Branches (Test-DB, Ports) stehen in einer ignorierten Datei wie `.env.test.local`, nicht in der `CLAUDE.md`.
 - Optional ein Branch-Schema, sonst `feature/…` bzw. `fix/…`. Neue Branches pushen `implement` und `go-quick` sofort nach `origin` (`git push -u`).
 
 ## Schutz-Hook (Plugin stefan)
