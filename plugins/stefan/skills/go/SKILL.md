@@ -9,6 +9,7 @@ disable-model-invocation: true
 Verkettet die Phasen-Skills. Jede Phase lädt ihren Skill per Skill-Tool und folgt ihm. Nach dem Freigabepunkt geht es ohne Empfehlungsschritt direkt mit der nächsten Phase weiter. Zwischen den Phasen nur eine Zeile Status („Plan steht → weiter mit Design“).
 
 ## Einstieg bestimmen (bei jedem Aufruf)
+- **Zuerst Repo aktualisieren** (Arbeit von mehreren Rechnern), sonst fehlen anderswo entstandene Pläne und Specs: wie `stefan:implement` Start Schritt 2, für `<basis>` und den ausgecheckten Branch.
 - **Mit Argument:** Passt es zu einer unfertigen Arbeit (Nummer, Slug oder Titel in `docs/plans/` bzw. `docs/specs/`), dort einsteigen wie ohne Argument. Sonst ist es eine Idee: neue Arbeit bei Phase 1; läuft schon eine unfertige Arbeit, kurz fragen: fortsetzen oder neu beginnen.
 - **Mit Befunden aus einem Bericht** (`docs/ux-review/…` oder `docs/audit/…`, Nummern optional): direkt `stefan:implement` im Modus Direkt, ohne Phase 1.
 - **Ohne Argument:** die neueste unfertige Arbeit in `docs/plans/` und `docs/specs/` suchen (gleiche Nummer = gleiche Arbeit), dazu Berichte in `docs/ux-review/` und `docs/audit/` mit Befunden im Status `offen`, und einsteigen. Offene Berichte neben einer unfertigen Spec in der Statuszeile nennen.
