@@ -15,7 +15,7 @@ Commit-Messages ohne Co-Authored-By-Zeile (der Schutz-Hook lehnt sie ab).
 ## Sparsam arbeiten (jede Runde liest den ganzen Kontext neu)
 - Mehrere Lese- bzw. Edit-Schritte und die anschließende Prüfung in einem Shell-Aufruf bündeln; unabhängige Aufrufe (Skill laden, Dateien lesen, Status prüfen) in einer Antwort parallel stellen.
 - Gezielt lesen (`grep -n`, `sed -n a,bp` bzw. `Select-String`, Read mit offset/limit) statt ganzer Dateien; Gelesenes und Screenshots nicht erneut lesen.
-- Ausgaben kürzen, Fehlermeldungen aber vollständig behalten, damit kein zweiter Lauf nur zum Lesen nötig ist: z. B. `--reporter=line 2>&1 | tail -40` statt `tail -3` (PowerShell: `Select-Object -Last 40`).
+- Tests mit knapper Ausgabe starten: grüne Tests unsichtbar oder als Zusammenfassung, Fehlschläge mit vollständiger Meldung, damit kein zweiter Lauf nur zum Lesen nötig ist. Vitest `--reporter=dot --silent=passed-only`, Playwright `--reporter=line`, Pester `-Output Normal`, .NET mit Microsoft.Testing.Platform `dotnet test --no-progress` (zeigt grüne Tests ohnehin nicht). Ein Projektskript, das den Reporter fest setzt, damit aufrufen bzw. ergänzen. Nur ohne knappen Reporter mit `2>&1 | tail -40` kürzen, nie `tail -3` (PowerShell: `Select-Object -Last 40`).
 - Keine Testläufe neben einer noch laufenden Suite dieser Session: die Last verfälscht Laufzeiten und Timeouts. Hintergrundläufe erst abwarten.
 - Für Hintergrundläufe keinen zusätzlichen Wecker (Wakeup, `send_later`) stellen: ihr Ende weckt die Session ohnehin.
 

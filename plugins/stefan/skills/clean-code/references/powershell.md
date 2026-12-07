@@ -36,7 +36,7 @@ Ergänzt `SKILL.md` für Skripte, Module und Runbooks (`*.ps1`, `*.psm1`, `*.psd
 - Runbooks: Managed Identity, beginnen mit `Disable-AzContextAutosave`; Funktionen mit `ConfirmImpact = 'High'` mit `-Confirm:$false` aufrufen (die Sandbox kann nicht nachfragen); die 3-Stunden-Grenze von Azure Automation beachten und Folge-Jobs starten.
 
 ## TDD und Prüfung
-- Red/Green mit Pester 5 (`tests/*.Tests.ps1`, `Invoke-Pester -Output Detailed`). `Mock` für Az-Cmdlets und Zeit; Dateien und Registry über `TestDrive:` bzw. `TestRegistry:` (nur Windows); nie gegen echte Ressourcen.
+- Red/Green mit Pester 5 (`tests/*.Tests.ps1`, `Invoke-Pester -Output Normal`; `Detailed` nur zur Fehlersuche). `Mock` für Az-Cmdlets und Zeit; Dateien und Registry über `TestDrive:` bzw. `TestRegistry:` (nur Windows); nie gegen echte Ressourcen.
 - Prüfstufe am Ende statt Lint/Typecheck: `Invoke-ScriptAnalyzer -Path <datei>` für jede neue und geänderte Datei ohne Befunde, Pester.
 - Was diese Regeln erlauben, der Analyzer aber meldet (z. B. `Write-Host` zur Anzeige, Nicht-ASCII ohne BOM bei `#Requires -Version 7.2`): `[Diagnostics.CodeAnalysis.SuppressMessageAttribute('<Regel>', '', Justification = '<Grund>')]` bzw. projektweit in `PSScriptAnalyzerSettings.psd1`.
 - Neue Dateien mit `Invoke-Formatter -Settings CodeFormattingOTBS` formatieren, bestehende im vorhandenen Stil lassen.
